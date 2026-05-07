@@ -1,0 +1,17 @@
+GET image from cache or http.cat
+curl http://localhost:3000/200 --output 200.jpg
+
+PUT image into cache
+curl -X PUT http://localhost:3000/404 --data-binary @200.jpg
+
+GET saved image
+curl http://localhost:3000/404 --output saved.jpg
+
+DELETE image from cache
+curl -X DELETE http://localhost:3000/404
+
+GET deleted image
+curl http://localhost:3000/404
+
+Test unsupported method
+curl -X POST http://localhost:3000/200
